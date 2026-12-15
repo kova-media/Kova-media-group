@@ -1,5 +1,6 @@
 'use client'
 
+import { Fragment } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, Check, Clock, Mail, MessageSquare } from 'lucide-react'
 import { Container, Eyebrow } from '@/components/site/ui'
@@ -119,6 +120,35 @@ export function ServicesList({ includesLabel, services }: { includesLabel?: stri
   )
 }
 
+/**
+ * Markdown-style links in an otherwise plain-text field:
+ * `[Klaviyo](/klaviyo-agency)`. Only relative paths and https URLs become
+ * anchors; anything else stays literal text, so a stray bracket can never
+ * produce a broken or unsafe href.
+ */
+function InlineLinks({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\((?:\/[^)\s]*|https:\/\/[^)\s]+)\))/g)
+
+  return (
+    <>
+      {parts.map((part, index) => {
+        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (!match) return <Fragment key={index}>{part}</Fragment>
+
+        return (
+          <a
+            key={index}
+            href={match[2]}
+            className="text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            {match[1]}
+          </a>
+        )
+      })}
+    </>
+  )
+}
+
 export function ServicesClosing({ label, statement, body }: { label?: string; statement?: string; body?: string }) {
   if (!statement?.trim() && !body?.trim()) return null
   return (
@@ -127,7 +157,7 @@ export function ServicesClosing({ label, statement, body }: { label?: string; st
         {label?.trim() ? <span className="text-[0.8125rem] font-medium tracking-[0.08em] text-foreground/65 uppercase md:pt-2">{label}</span> : <span />}
         <div>
           {statement?.trim() && <p className="max-w-3xl text-2xl leading-[1.4] font-medium tracking-tight text-balance text-foreground sm:text-3xl">{statement}</p>}
-          {body?.trim() && <p className="mt-7 max-w-2xl leading-relaxed text-pretty text-muted-foreground">{body}</p>}
+          {body?.trim() && <p className="mt-7 max-w-2xl leading-relaxed text-pretty text-muted-foreground"><InlineLinks text={body} /></p>}
         </div>
       </div></Reveal></Container>
     </section>
@@ -228,6 +258,37 @@ export function BookDetails({ points, writeFirstLabel, calendarTitle, notLoading
           </Reveal>
           <Reveal delay={0.1}><BookingEmbed url={bookingUrl} title={calendarTitle} notLoadingLabel={notLoadingLabel} openInTabLabel={openInTabLabel} /></Reveal>
         </div>
+      </Container>
+    </section>
+  )
+}
+
+export function ImageBand({
+  asset,
+  caption,
+}: {
+  asset: ImageAsset | undefined
+  caption?: string
+}) {
+  if (!asset) return null
+
+  return (
+    <section className="pb-20 sm:pb-28">
+      <Container>
+        <Reveal>
+          <figure className="max-w-4xl">
+            <MediaImage
+              asset={asset}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              className="h-auto w-full border border-border"
+            />
+            {caption?.trim() && (
+              <figcaption className="mt-3 text-sm text-muted-foreground">
+                {caption}
+              </figcaption>
+            )}
+          </figure>
+        </Reveal>
       </Container>
     </section>
   )

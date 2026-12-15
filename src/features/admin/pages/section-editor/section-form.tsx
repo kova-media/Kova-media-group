@@ -10,6 +10,7 @@ import {
   ContactIntroForm,
   FinalCtaForm,
   HomeHeroForm,
+  ImageForm,
   MetricsBandForm,
   PageHeaderForm,
   PartnerBadgesForm,
@@ -145,6 +146,8 @@ export function SectionForm({ type, ...props }: FormProps & { type: SectionType 
       return <ContactIntroForm {...props} />
     case 'BOOK_DETAILS':
       return <BookDetailsForm {...props} />
+    case 'IMAGE':
+      return <ImageForm {...props} />
 
     // --------------------------------------------------------------- Utility
     case 'FAQ':

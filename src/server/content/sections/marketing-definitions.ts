@@ -598,6 +598,34 @@ export const bookDetailsSection = defineSection({
   },
 })
 
+
+/* --------------------------------------------------------------------- Image */
+
+/**
+ * A single image band. Until now the only section that could show an image
+ * was Partner Badges, which meant results graphics and screenshots had no
+ * home on a page. Alt text lives on the media asset itself, so it is written
+ * once in the library and reused at every usage.
+ */
+export const imageSection = defineSection({
+  type: 'IMAGE',
+  label: 'Image',
+  description:
+    'A single image from the media library, with an optional caption.',
+  group: MARKETING,
+  schema: z.object({
+    media: mediaRefSchema.optional(),
+    caption: z.string().max(200).default(''),
+  }),
+  publishSchema: z.object({
+    // An image section with no image is a hole in the page; fail the publish
+    // with the section named rather than shipping empty space.
+    media: mediaRefSchema,
+    caption: z.string().max(200).default(''),
+  }),
+  defaults: { caption: '' },
+})
+
 /* -------------------------------------------------------- Shared item schema */
 
 export type TitledItem = z.infer<ReturnType<typeof titledItem>>

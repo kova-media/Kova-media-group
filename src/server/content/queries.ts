@@ -165,3 +165,35 @@ export async function getSiteSettings(): Promise<SiteSettingsDto | null> {
 
   return settings ? toSiteSettings(settings) : null
 }
+
+export type SitemapEntry = { slug: string; updatedAt: Date }
+
+/**
+ * Published pages and case studies with their last-modified dates, for the
+ * sitemap. `lastmod` is how a crawler decides what is worth revisiting, so
+ * it comes from the row's `updatedAt` rather than the day the sitemap was
+ * fetched.
+ */
+export async function getSitemapEntries(): Promise<{
+  pages: SitemapEntry[]
+  caseStudies: SitemapEntry[]
+}> {
+  'use cache'
+  cacheTag(cacheTags.pagesIndex, cacheTags.caseStudiesIndex)
+  cacheLife('max')
+
+  const [pages, caseStudies] = await Promise.all([
+    prisma.page.findMany({
+      where: { publishedContent: { not: Prisma.DbNull }, seoNoIndex: false },
+      select: { slug: true, updatedAt: true },
+      orderBy: { slug: 'asc' },
+    }),
+    prisma.caseStudy.findMany({
+      where: { publishedContent: { not: Prisma.DbNull } },
+      select: { slug: true, updatedAt: true },
+      orderBy: { slug: 'asc' },
+    }),
+  ])
+
+  return { pages, caseStudies }
+}

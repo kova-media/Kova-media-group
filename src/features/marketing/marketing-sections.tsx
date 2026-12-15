@@ -20,6 +20,7 @@ import {
   BookDetails,
   CaseStudyIndex,
   ContactIntro,
+  ImageBand,
   PartnerBadges,
   ProcessDetail,
   ProseBand,
@@ -282,6 +283,12 @@ function MarketingSection({
       return <PartnerBadges label={str(data['label'])} badges={badges} />
     }
 
+    case 'IMAGE': {
+      const media = data['media'] as { mediaId?: string } | undefined
+      const asset = media?.mediaId ? refs.media.get(media.mediaId) : undefined
+
+      return <ImageBand asset={asset} caption={str(data['caption'])} />
+    }
     case 'SERVICES_LIST':
       return (
         <ServicesList

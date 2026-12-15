@@ -235,6 +235,21 @@ export function Faq({
 
   if (faqs.length === 0) return null
 
+  // FAQPage structured data, built from the same items the accordion shows.
+  // Google no longer grants FAQ rich results to most sites, but the markup
+  // still states plainly what the questions and answers are.
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs
+      .filter((item) => item.a.trim())
+      .map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+  }
+
   return (
     <section
       className={cn(
@@ -242,6 +257,14 @@ export function Faq({
         tone === 'surface' ? 'bg-surface' : 'bg-background',
       )}
     >
+      {structuredData.mainEntity.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <Container className="max-w-4xl">
         {heading?.trim() && (
           <Reveal className="mx-auto max-w-2xl text-center">

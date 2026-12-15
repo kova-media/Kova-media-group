@@ -31,6 +31,7 @@ export const SECTION_TYPES = [
   'CASE_STUDY_LIST',
   'CONTACT_INTRO',
   'BOOK_DETAILS',
+  'IMAGE',
 
   // ------------------------------------------------------------------ Utility
   // The two the FAQ and legal pages use. They render through the same designed

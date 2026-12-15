@@ -840,6 +840,36 @@ export function PartnerBadgesForm({ media, registerAsset, ...props }: MediaFormP
   )
 }
 
+/* --------------------------------------------------------------------- Image */
+
+export function ImageForm({ media, registerAsset, ...props }: MediaFormProps) {
+  const { data } = props
+  const value = data['media'] as { mediaId: string } | undefined
+
+  return (
+    <div className="flex flex-col gap-4">
+      <MediaField
+        label="Image"
+        value={value}
+        media={media}
+        registerAsset={registerAsset}
+        onChange={(next) => set(props, 'media', next ? next : undefined)}
+      />
+      <TextField
+        label="Caption"
+        hint="Optional. Shown under the image."
+        maxLength={200}
+        value={str(data['caption'])}
+        onChange={(value) => set(props, 'caption', value)}
+      />
+      <p className="text-xs text-ink-500">
+        Alt text comes from the media library, where it is written once and
+        reused everywhere the image appears.
+      </p>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------- Services list */
 
 type DetailedService = {

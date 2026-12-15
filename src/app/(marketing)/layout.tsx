@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
 import { SmoothScroll } from '@/components/site/smooth-scroll'
+import { env } from '@/env'
 import { PreviewBanner } from '@/features/marketing/preview-banner'
 import { SiteFooter } from '@/features/marketing/site-footer'
 import { SiteHeader } from '@/features/marketing/site-header'
@@ -55,8 +56,31 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function MarketingLayout({ children }: LayoutProps<'/'>) {
   const chrome = await getSiteChrome()
 
+  /**
+   * Organization structured data, from the same Settings the chrome reads, so
+   * renaming the business or swapping the logo in the admin updates this too.
+   * The logo URL is resolved against the site URL because the media library
+   * may store it relative, and structured data wants it absolute.
+   */
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: chrome.siteName,
+    url: env.NEXT_PUBLIC_SITE_URL,
+    ...(chrome.logo
+      ? { logo: new URL(chrome.logo.url, env.NEXT_PUBLIC_SITE_URL).toString() }
+      : {}),
+    description: chrome.seo.description,
+  }
+
   return (
     <SmoothScroll>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationJsonLd),
+        }}
+      />
       <Suspense fallback={null}>
         <PreviewBanner />
       </Suspense>

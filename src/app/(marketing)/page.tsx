@@ -27,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // otherwise append the brand to a title that already carries it.
     title: { absolute: page.seo.title },
     description: page.seo.description,
+    alternates: { canonical: '/' },
   }
 }
 

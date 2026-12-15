@@ -18,7 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
   if (!page.exists) notFound()
 
-  return { title: page.seo.title, description: page.seo.description }
+  return {
+    title: page.seo.title,
+    description: page.seo.description,
+    alternates: { canonical: `/${SLUG}` },
+  }
 }
 
 export default async function CaseStudiesPage() {

@@ -63,6 +63,7 @@ export async function generateMetadata({
     title: page.seo.title ?? page.title,
     description: page.seo.description ?? undefined,
     robots: page.seo.noIndex ? { index: false, follow: false } : undefined,
+    alternates: { canonical: `/${slug.join('/')}` },
   }
 }
 

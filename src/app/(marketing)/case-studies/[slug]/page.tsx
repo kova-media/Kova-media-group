@@ -54,6 +54,7 @@ export async function generateMetadata({
   return {
     title: `${study.brand} Case Study`,
     description: study.summary,
+    alternates: { canonical: `/case-studies/${slug}` },
   }
 }
 

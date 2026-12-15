@@ -58,6 +58,7 @@ const referenceCollectors: Partial<
   Record<SectionType, (data: Record<string, unknown>) => References>
 > = {
   PARTNER_BADGES: (data) => ({ media: badgeMediaIds(data['badges']) }),
+  IMAGE: (data) => ({ media: imageMediaIds(data['media']) }),
 }
 
 type References = {
@@ -75,6 +76,13 @@ function badgeMediaIds(value: unknown): string[] {
   return parsed.data
     .map((badge) => badge.media?.mediaId)
     .filter((id): id is string => Boolean(id))
+}
+
+/** The image section holds one optional media reference. */
+function imageMediaIds(value: unknown): string[] {
+  const parsed = z.object({ mediaId: z.string() }).safeParse(value)
+
+  return parsed.success ? [parsed.data.mediaId] : []
 }
 
 export async function findBrokenReferences(

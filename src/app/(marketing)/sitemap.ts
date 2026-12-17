@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { connection } from 'next/server'
 
 import { env } from '@/env'
 import { routes } from '@/lib/constants'
@@ -14,6 +15,11 @@ import { getSitemapEntries } from '@/server/content/queries'
  * are CMS pages too, so their dates come from the same lookup by slug.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Render per request. A prerendered sitemap freezes at deploy time, so
+  // pages published in the admin afterward never reach Google. The query
+  // below is tag-cached and publishing invalidates it, so this stays cheap.
+  await connection()
+  
   const base = env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
 
   const staticRoutes: { path: string; slug: string; priority: number }[] = [

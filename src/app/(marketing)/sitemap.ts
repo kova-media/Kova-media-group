@@ -4,6 +4,10 @@ import { env } from '@/env'
 import { routes } from '@/lib/constants'
 import { getSitemapEntries } from '@/server/content/queries'
 
+// Rebuild hourly so pages published in the admin reach the sitemap without
+// waiting for the next deploy.
+export const revalidate = 3600
+
 /**
  * The sitemap.
  *

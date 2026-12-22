@@ -67,6 +67,11 @@ export default async function MarketingLayout({ children }: LayoutProps<'/'>) {
     '@type': 'Organization',
     name: chrome.siteName,
     url: env.NEXT_PUBLIC_SITE_URL,
+    sameAs: [
+      'https://clutch.co/profile/kova-media-group',
+      'https://www.goodfirms.co/company/kova-media-group',
+      'https://www.agencyspotter.com/kova-media-group',
+    ],
     ...(chrome.logo
       ? { logo: new URL(chrome.logo.url, env.NEXT_PUBLIC_SITE_URL).toString() }
       : {}),
